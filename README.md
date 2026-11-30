@@ -39,6 +39,8 @@
 - `POST /api/plants/{id}/water` - отметить полив;
 - `DELETE /api/plants/{id}` - удалить растение.
 
+Документация API: https://kvento.github.io/lab6/
+
 ## Локальный запуск
 
 ```bash
@@ -46,3 +48,5 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+
