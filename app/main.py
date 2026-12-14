@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 from pathlib import Path
+from fastapi.middleware.cors import CORSMiddleware
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -13,6 +14,13 @@ app = FastAPI(
     title="Plant Care Calendar API",
     version="1.0.0",
     description="API для ведения календаря полива растений"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 init_db()
